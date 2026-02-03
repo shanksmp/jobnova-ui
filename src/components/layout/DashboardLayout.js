@@ -3,35 +3,39 @@ import PromoPanel from "./PromoPanel";
 import SidebarDrawer from "./SidebarDrawer";
 import TopBar from "./TopBar";
 
-export default function DashboardLayout({ children }) {
+export default function DashboardLayout({ children, rightPanel }) {
+  const RightPanel = rightPanel ?? <PromoPanel />;
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-30 bg-white border-b">
+      <div className="lg:hidden sticky top-0 z-30 bg-white shadow-sm">
         <TopBar />
       </div>
 
       {/* Desktop/Tablet grid */}
-      <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr_320px]">
+      <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr_340px] gap-5 p-4">
+        
         {/* Desktop sidebar */}
-        <aside className="hidden lg:block bg-white border-r">
+        <aside className="hidden lg:block bg-white rounded-2xl shadow-md p-4">
           <Sidebar />
         </aside>
 
-        {/* Main */}
-        <main className="px-4 sm:px-6 py-4">
+        {/* Main Content Panel */}
+        <main className="bg-white rounded-2xl shadow-md p-5">
           {children}
 
-          {/* Mobile promo goes below content */}
-          <div className="lg:hidden mt-6">
-            <PromoPanel />
+          {/* Mobile right panel */}
+          <div className="lg:hidden mt-6 bg-white rounded-2xl shadow-md p-4">
+            {RightPanel}
           </div>
         </main>
 
-        {/* Right panel only on large screens */}
-        <aside className="hidden lg:block bg-gray-50 border-l px-4 py-6">
-          <PromoPanel />
+        {/* Right Panel */}
+        <aside className="hidden lg:block bg-white rounded-2xl shadow-md p-4">
+          {RightPanel}
         </aside>
+
       </div>
 
       {/* Mobile sidebar drawer */}

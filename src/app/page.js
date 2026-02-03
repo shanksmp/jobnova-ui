@@ -5,18 +5,13 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import TopTabs from "@/components/job/TopTabs";
 import HeaderBar from "@/components/job/HeaderBar";
 import JobCard from "@/components/job/JobCard";
-import { jobs as initialJobs } from "@/data/jobs";
+import { useJobs } from "@/components/job/JobStore";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("matched");
-  const [jobs, setJobs] = useState(initialJobs);
 
-  const counts = useMemo(() => {
-    return {
-      liked: jobs.filter((j) => j.liked).length,
-      applied: jobs.filter((j) => j.applied).length,
-    };
-  }, [jobs]);
+  // ✅ shared global jobs state
+  const { jobs, counts, toggleLike, toggleApplied } = useJobs();
 
   const visibleJobs = useMemo(() => {
     if (activeTab === "matched") return jobs;
@@ -24,18 +19,6 @@ export default function Home() {
     if (activeTab === "applied") return jobs.filter((j) => j.applied);
     return jobs;
   }, [activeTab, jobs]);
-
-  function handleToggleLike(id) {
-    setJobs((prev) =>
-      prev.map((j) => (j.id === id ? { ...j, liked: !j.liked } : j))
-    );
-  }
-
-  function handleApply(id) {
-    setJobs((prev) =>
-      prev.map((j) => (j.id === id ? { ...j, applied: true } : j))
-    );
-  }
 
   return (
     <DashboardLayout>
@@ -46,8 +29,8 @@ export default function Home() {
         <JobCard
           key={job.id}
           job={job}
-          onToggleLike={handleToggleLike}
-          onApply={handleApply}
+          onToggleLike={toggleLike}
+          onApply={toggleApplied} // currently toggles applied (on/off)
         />
       ))}
     </DashboardLayout>
